@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madison Khosbayar | Course Portfolio — My Work</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Madison Khosbayar</h1>
+      <nav aria-label="Main Navigation">
+        <a href="index.html">About Me</a>
+        <a href="work.html" class="active">My Work</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card" id="generative-art">
+        <h2>Generative Art (p5.js)</h2>
+        <p><strong>Description:</strong> A 400x400 p5.js sketch on a light blue background featuring a yellow circle with a black outline and intersecting horizontal and vertical lines.</p>
+        <pre><code>function setup() {
+  createCanvas(400, 400);
+  background("lightblue");
+
+  fill("yellow");
+  stroke("black");
+  strokeWeight(3);
+  circle(200, 200, 140);
+
+  line(80, 200, 320, 200);
+  line(200, 80, 200, 320);
+}</code></pre>
+        <p><a href="PASTE_P5JS_URL_HERE" target="_blank" rel="noopener noreferrer">Open Generative Art in p5.js Editor</a></p>
+        <p class="caption">This sketch sets up a 400 by 400 pixel light blue canvas and layers a centered yellow circle with a 3-pixel black stroke over intersecting horizontal and vertical lines. Building it helped me see how exact coordinate values and drawing order shape a geometric composition.</p>
+      </section>
+
+      <section class="card" id="strudel-song">
+        <h2>Strudel Composition</h2>
+        <p><strong>Description:</strong> A layered Strudel pattern combining drums, hi-hats, claps, a slow C minor triangle melody, and a low-pass filtered sawtooth bassline.</p>
+        <pre><code>stack(
+  //Drums
+  s("bd ~ sd ~").gain(0.8).every(4, rev),
+
+  //rythmic variation
+  s("hh hh ~ hh").gain(0.4),
+
+  //clap other beat
+  s("~ cp ~ cp").gain(0.3),
+
+  //Melody
+  note("c3 eb3 g3 bb3")
+  .s("triangle")
+  .slow(2)
+  .gain(0.5)
+  .every(4, rev),
+
+  //Bass
+  note("c2 ~ c2 g1")
+  .s("sawtooth")
+  .gain(0.4)
+  .lpf(800)
+)</code></pre>
+        <p><a href="PASTE_STRUDEL_URL_HERE" target="_blank" rel="noopener noreferrer">Open Strudel Song in Strudel</a></p>
+        <p class="caption">This track layers kick, snare, hi-hat, and clap rhythms underneath a slow C3–Eb3–G3–Bb3 triangle melody and a low-pass filtered C2–G1 sawtooth bass. Using <code>stack()</code>, <code>slow(2)</code>, and periodic <code>rev</code> effects showed how balancing volume gains and filter cutoffs keeps multiple parts clear together.</p>
+      </section>
+
+      <section class="card" id="r-visualizations">
+        <h2>R Data Visualizations</h2>
+
+        <article class="project-item">
+          <h3>Available Scooters by Provider Name</h3>
+          <img src="scooters-bar.png" alt="Bar graph titled Available Scooters by Provider Name showing average available scooters for Bird, Lime, and VeoRide INC., with VeoRide INC. slightly higher than Lime and Bird lowest.">
+          <p><strong>Description:</strong> Compares average available scooters across Bird, Lime, and VeoRide INC.</p>
+          <p class="caption">This bar chart shows how average scooter availability compares across providers in the cleaned scooter dataset, with VeoRide INC. and Lime higher than Bird. Summarizing the data first with <code>average_by()</code> made it clear how to group values before plotting.</p>
+        </article>
+
+        <article class="project-item">
+          <h3>Look for a Pattern: Avg Distance vs. Avg Duration</h3>
+          <img src="duration-scatter.png" alt="Scatterplot titled Look for a pattern plotting Avg Distance on the horizontal axis from 0 to 20 against Avg Duration on the vertical axis from 0 to 5000, with most points clustered near shorter distances and a magenta line of best fit trending upward.">
+          <p><strong>Description:</strong> Plots average trip distance against average trip duration with a magenta line of best fit.</p>
+          <p class="caption">Most rides cluster at shorter distances and durations, while a few longer trips pull the upward magenta trend line. Plotting the points alongside the line of best fit made it easier to notice both dense clusters and outliers.</p>
+        </article>
+
+        <article class="project-item">
+          <h3>Available Scooters over Year Month</h3>
+          <img src="monthly-line.png" alt="Line graph titled Available Scooters over Year Month showing monthly available scooters over time for Bird in dark blue, Lime in magenta, and VeoRide INC. in light blue, with noticeable peaks and fluctuations.">
+          <p><strong>Description:</strong> Tracks monthly available scooters over time across Bird, Lime, and VeoRide INC.</p>
+          <p class="caption">This line graph shows how available scooter counts rise and fall over time for each provider, with sharp peaks and periods where providers drop off. Grouping by both provider and month let me compare trends side by side on one chart.</p>
+        </article>
+      </section>
+
+      <section class="card" id="reflection">
+        <h2>Reflection</h2>
+        <p>From each project I learned something new, but I'm most proud of learning how to make a website.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Madison Khosbayar &bull; Course Portfolio</p>
+    </footer>
+  </body>
+</html>
